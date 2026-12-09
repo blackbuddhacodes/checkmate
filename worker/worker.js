@@ -3,7 +3,7 @@
 //   GEMINI_API_KEY  (secret)  your key
 //   ALLOWED_ORIGIN  (variable) e.g. https://YOUR-USER.github.io  (comma-separate for several; add http://localhost:5173 for dev)
 
-const MODELS = new Set(['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro']);
+const MODELS = new Set(['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro']);
 const MAX_BODY = 20000; // bytes of JSON; a brief request is a few KB
 
 const json = (obj, status, headers) =>

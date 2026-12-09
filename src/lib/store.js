@@ -225,7 +225,7 @@ const SETTINGS_KEY = 'checkmate.settings';
 export function useSettings() {
   // An empty saved proxyUrl must not override the build-time default (it is saved on first visit).
   const read = () => {
-    const base = { apiKey: '', proxyUrl: '', model: 'gemini-2.5-flash' };
+    const base = { apiKey: '', proxyUrl: '', model: 'gemini-3.5-flash-lite' };
     let saved = {};
     try {
       saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
@@ -234,6 +234,8 @@ export function useSettings() {
     }
     const merged = { ...base, ...saved };
     if (!merged.proxyUrl) merged.proxyUrl = DEFAULT_PROXY;
+    // Migrate a saved model that Google has closed to new users.
+    if (merged.model === 'gemini-2.5-flash') merged.model = base.model;
     return merged;
   };
   const [settings, set] = useReducer((s, next) => ({ ...s, ...next }), undefined, read);

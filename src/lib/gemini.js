@@ -44,7 +44,7 @@ export const DEFAULT_PROXY = (import.meta.env?.VITE_PROXY_URL || '').trim();
  */
 export async function generateBrief(rawNotes, { apiKey, model, proxyUrl }) {
   if (!proxyUrl && !apiKey) throw new Error('No Gemini proxy URL or API key. Open Settings (⚙) and add one.');
-  const mdl = model || 'gemini-2.5-flash';
+  const mdl = model || 'gemini-3.5-flash-lite';
   const request = {
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
     contents: [{ role: 'user', parts: [{ text: `RAW CAMPAIGN NOTES:\n"""\n${rawNotes}\n"""` }] }],
