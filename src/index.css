@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-marine antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-marine disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  /* Lobster Red: high-priority CTAs only */
+  .btn-primary {
+    @apply bg-lobster text-white hover:brightness-95;
+  }
+  /* Marine Velvet: secondary actions */
+  .btn-secondary {
+    @apply bg-marine text-white hover:bg-marine/90;
+  }
+  .btn-outline {
+    @apply border border-marine/40 bg-white text-marine hover:bg-marine/5;
+  }
+  .btn-danger-outline {
+    @apply border-2 border-lobster bg-white text-lobster hover:bg-lobster hover:text-white;
+  }
+  .input {
+    @apply w-full rounded-lg border border-marine/25 bg-white px-3 py-2 text-sm text-marine placeholder:text-marine/40 focus:outline-none focus:ring-2 focus:ring-marine/40 disabled:bg-cream/50 disabled:text-marine/70;
+  }
+  .label {
+    @apply mb-1 block text-xs font-bold uppercase tracking-wide text-marine/70;
+  }
+}
