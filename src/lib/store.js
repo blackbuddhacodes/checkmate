@@ -223,12 +223,18 @@ export function useStore() {
 
 const SETTINGS_KEY = 'checkmate.settings';
 export function useSettings() {
+  // An empty saved proxyUrl must not override the build-time default (it is saved on first visit).
   const read = () => {
+    const base = { apiKey: '', proxyUrl: '', model: 'gemini-2.5-flash' };
+    let saved = {};
     try {
-      return { apiKey: '', proxyUrl: DEFAULT_PROXY, model: 'gemini-2.5-flash', ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
+      saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
     } catch {
-      return { apiKey: '', proxyUrl: DEFAULT_PROXY, model: 'gemini-2.5-flash' };
+      /* ignore */
     }
+    const merged = { ...base, ...saved };
+    if (!merged.proxyUrl) merged.proxyUrl = DEFAULT_PROXY;
+    return merged;
   };
   const [settings, set] = useReducer((s, next) => ({ ...s, ...next }), undefined, read);
   useEffect(() => {
