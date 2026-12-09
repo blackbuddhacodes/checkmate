@@ -1,16 +1,12 @@
-# CheckMate — AI Brief & Asset Approval Hub
+# CheckMate — Campaign Brief & Asset Approval Hub
 
-React + Tailwind (Vite). Gemini is used only to turn raw notes into a structured brief.
+Web application built with React, Tailwind CSS, and Vite for structuring campaign briefs, tracking asset versions, and managing review sign-offs across Campaigner, Designer, and Approver roles.
 
-    npm install
-    npm run dev        # http://localhost:5173
-    npm test           # status-flow rules
+## Local Setup
 
-Gemini: click ⚙. Hosted: set a proxy URL (see worker/README.md; the key stays on the proxy).
-Local dev only: you may paste a direct API key (kept in localStorage). Never put a key in a VITE_ variable.
+npm install
+npm run dev
 
-Deploy: push to `main`; .github/workflows/deploy.yml builds and publishes to GitHub Pages
-(repo Settings → Pages → Source: GitHub Actions; Actions variable PROXY_URL = your Worker URL).
+## Deployment
 
-Status changes happen only in `src/lib/store.js` via three buttons (Submit for Review, Request Changes, Approve Asset).
-`src/lib/gemini.js` cannot dispatch anything.
+Pushes to `main` are built and published to GitHub Pages via `.github/workflows/deploy.yml`.
