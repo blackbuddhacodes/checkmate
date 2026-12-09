@@ -1,15 +1,39 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { PREVIEWS, STATUS, STATUS_FLOW } from '../lib/store.js';
 
-/** Textarea that grows to fit its content so nothing in the brief is clipped. */
+/** Textarea that grows to fit its content, and re-fits when its width changes (layout shifts, resize). */
 export function AutoTextarea({ value, className = '', ...rest }) {
   const ref = useRef(null);
-  useLayoutEffect(() => {
+  const fit = () => {
     const el = ref.current;
     if (!el) return;
     el.style.height = 'auto';
     el.style.height = `${el.scrollHeight + 2}px`;
+  };
+  useLayoutEffect(() => {
+    fit();
+    // Re-measure once layout has settled (Safari can report scrollHeight early).
+    const id = requestAnimationFrame(fit);
+    return () => cancelAnimationFrame(id);
   }, [value]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let lastWidth = el.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth !== lastWidth) {
+        lastWidth = el.clientWidth;
+        fit();
+      }
+    });
+    ro.observe(el);
+    document.fonts?.ready?.then(fit);
+    window.addEventListener('resize', fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', fit);
+    };
+  }, []);
   return <textarea ref={ref} value={value} rows={1} className={`${className} resize-none overflow-hidden`} {...rest} />;
 }
 
